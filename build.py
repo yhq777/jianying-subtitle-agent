@@ -9,10 +9,15 @@ import urllib.request
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZIP_STORED, ZipFile
 
+from tools.render_ui import build as render_ui
+
 ROOT = Path(__file__).resolve().parent
 COMMON = [
     "LICENSE",
     "README.md",
+    "docs/命令行.md",
+    "docs/cover.svg",
+    "launcher/NOTICE.md",
     "requirements.txt",
     "review.html",
     "compare.html",
@@ -47,7 +52,6 @@ LAUNCHER = ["双击启动-Mac.command", "双击启动-Windows.cmd"] + [
         "mac-x64.json",
         "win-x64.json",
         "welcome.html",
-        "NOTICE.md",
     )
 ]
 
@@ -85,6 +89,7 @@ def portable_files(directory):
 
 
 def build(runtime_dir=None):
+    render_ui(check=True)
     dist = ROOT / "dist"
     dist.mkdir(exist_ok=True)
     for name, extra in [

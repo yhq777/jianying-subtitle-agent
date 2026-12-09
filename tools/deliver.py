@@ -92,6 +92,7 @@ def deliver(doc, dest, final, media=None):
         raise ValueError("原声单轨请使用项目内 source.srt")
     check_terms(rows, doc["profile"], languages(doc))
     issues, changes = [], []
+    pending = []
     table = []
     blocked = bool(doc.get("gaps")) or doc.get("phase") != "全片"
     for r in rows:
@@ -99,6 +100,8 @@ def deliver(doc, dest, final, media=None):
         risk = warnings(r, doc)
         if risk:
             done = r.get("done") is True
+            if not done:
+                pending.append((r["start"], f"第 {r['id']} 条"))
             issues.append(
                 loc + " " + ("已确认 " if done else "待核 ") + " · ".join(risk)
             )
@@ -141,9 +144,11 @@ def deliver(doc, dest, final, media=None):
                 )
             )
             if not doc.get("oldGapsChecked"):
+                pending.append((old["start"], f"旧稿第 {old['id']} 条未匹配"))
                 blocked = True
         table.append("\n".join([header] + (newlines or ["  未匹配，请人工核对"])))
     for g in doc.get("gaps", []):
+        pending.append((g["start"], "未匹配原声"))
         issues.append(f"{stamp(g['start'])} 未匹配原声 {g['text']}")
     if final and blocked:
         raise ValueError("仍有疑点、漏句、未决标记或尚在试排，仅允许待审导出")
@@ -162,22 +167,47 @@ def deliver(doc, dest, final, media=None):
             [dict(r, text="\n".join(r[x].strip() for x in keys)) for r in rows]
         )
     dest.mkdir(parents=True)
+    files = []
     for k, lines in results.items():
-        write_srt(dest / (("定稿_" if final else "建议稿_") + k + ".srt"), lines)
+        filename = ("定稿_" if final else "建议稿_") + k + ".srt"
+        write_srt(dest / filename, lines)
+        files.append(filename)
     if "source" in doc["tracks"] and doc.get("sourceAxis"):
         write_srt(dest / "source.srt", doc["sourceAxis"])
     if table:
         put(dest / "旧句到新句.txt", "\n\n".join(table))
     put(dest / "修改对照.txt", "\n\n".join(changes))
     put(dest / "回听清单.txt", "\n".join(issues) or "未发现自动标记的疑点，仍需抽检。")
+    start_at = "请抽查专名、数字、否定和比较条件。"
+    if pending:
+        first, reason = min(pending)
+        start_at = f"先听 {stamp(first)}（{reason}）。其余疑点见「回听清单.txt」。"
+    sound = (
+        "已含试听音频，页面和交接包只在获准的团队内使用。"
+        if media
+        else "请点「选择音视频」，选与字幕起点一致的同版媒体。"
+    )
+    mapping = "重切前后的对应关系见「旧句到新句.txt」。" if table else ""
     put(
         dest / "如何操作.txt",
-        (
-            "校对页已包含试听音频，只在获准的团队内使用。"
-            if media
-            else "校对页已载入项目，请选择同版音视频。"
-        )
-        + "双击校对页，筛选需复核、插话和漏句、专名或正反义与数字。先回听前后两秒，再慢放。两遍识别有分歧时查看原声、独立复核和换窗结果。A/B 只改当前条，需增补插话请让 Agent 按实际时间拆句。听不清先保留疑点。核实后点确认并继续。离开前保存进度，下次打开下载的 JSON。导出 UTF-8 SRT 后复制剪映工程，在文本或字幕区导入本地字幕，对齐同版音轨零点，隐藏旧轨，检查首中尾同步、换行、姓名条和图表遮挡。只发字幕时单独发送选定的 SRT。",
+        f"""字幕交接　｜　{doc.get("phase", "待审")}　·　{len(rows)} 条
+上屏文件　{"、".join(files)}
+
+01　打开「校对页.html」
+本片字幕已载入。{sound}
+
+02　先听疑点
+{start_at}
+筛选「需复核」「插话和漏句」「专名」或「正反义与数字」。回听前后两秒，必要时慢放。两遍识别有分歧时查看原声、独立复核和换窗结果。
+
+03　核实再确认
+采用 A 或 B 只会填入当前条。听不清先保留疑点，需要补句或重切请交给 Agent。{mapping}
+核实后点「确认并继续」。离开前点「保存进度」，核对下载的 JSON。下次在原页面点「打开校对稿」恢复进度。
+
+04　导入剪映
+改字后重新导出所需轨道的 UTF-8 SRT。筛选不改变导出范围。
+复制剪映工程，在文本或字幕区导入本地字幕。对齐原音轨零点，隐藏旧轨，检查首中尾同步、换行、姓名条和图表遮挡。只发字幕时单独发送选定的 SRT。
+""",
     )
     if media:
         import uuid

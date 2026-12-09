@@ -1,0 +1,70 @@
+<header class="top">
+  <div class="top-inner">
+    [[brand]]
+    <div class="tools">
+      <span class="lock">[[icon:shield]]音频仅供内部核对</span
+      ><button id="showStats" aria-expanded="false" aria-controls="stats">[[icon:list]]版式与读速</button>
+    </div>
+  </div>
+</header>
+<main>
+  <div id="empty" class="card">
+    <h2>尚未载入两版字幕</h2>
+    <p>请让 Agent 使用 compare 命令生成同声对照页，再打开生成的 HTML。</p>
+  </div>
+  <div id="comparison" hidden>
+    <section class="card" id="stats" hidden>
+      <h2>版式与读速</h2>
+      <div class="statwrap">
+        <table>
+          <thead>
+            <tr>
+              <th>指标</th>
+              <th>旧稿</th>
+              <th>新稿</th>
+            </tr>
+          </thead>
+          <tbody id="values"></tbody>
+        </table>
+      </div>
+      <p class="sub">读速按每秒字符数计，含空格和标点，不含换行。读速与长度不能说明译意是否准确。</p>
+    </section>
+    <div class="sticky">
+      <div class="duet">
+        <article>
+          <div class="cliptext"><b>旧稿</b><span id="oldName"></span></div>
+          <output id="oldText"></output>
+        </article>
+        <article>
+          <div class="cliptext"><b>新稿</b><span id="newName"></span></div>
+          <output id="newText"></output>
+        </article>
+      </div>
+      <div class="transport card">
+        <audio id="sound" controls preload="metadata"></audio>
+        <div class="tools">
+          <select id="rate" aria-label="播放速度">
+            <option value="1">原速</option>
+            <option value=".8">0.8 倍</option>
+            <option value=".65">0.65 倍</option></select
+          ><button id="again">[[icon:headphones]]再听一次</button>
+        </div>
+      </div>
+      <div class="line filter">
+        <input type="search" id="q" aria-label="搜索对照" placeholder="搜索两版字幕或时间" /><select
+          id="range"
+          aria-label="显示范围"
+        >
+          <option value="all">全部时段</option>
+          <option value="diff">仅文字不同</option>
+          <option value="missing">仅单边空档</option></select
+        ><span class="sub" id="count"></span>
+      </div>
+      <div class="grid headings"><span>原片时间</span><span>旧稿</span><span>新稿</span></div>
+    </div>
+    <div class="card" id="pairs"></div>
+    <p class="sub" id="info" role="status">
+      按两版字幕的起止时间分段。切点不同，同一句可能出现在多个时段。点任一行回听前后各两秒，结合原声判断空档是否漏句。
+    </p>
+  </div>
+</main>

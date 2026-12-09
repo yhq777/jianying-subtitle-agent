@@ -77,6 +77,14 @@ def review(doc, path, media=None):
     page = (ROOT / "review.html").read_text(encoding="utf-8")
     marker = '<script id="seed" type="application/json">'
     head, _, tail = page.partition(marker)
+    if (
+        not head
+        or "</script>" not in tail
+        or head.count("练习示例") != 1
+        or page.count(marker) != 1
+        or page.count('<script id="audioData" type="application/json">{}</script>') != 1
+    ):
+        raise ValueError("校对页模板的数据或音频位置不正确")
     audio = {}
     if media:
         digest = sha(media)
@@ -129,7 +137,17 @@ def compare(old, new, media, out, manifest):
         "sound": soundtrack(media)["data"],
     }
     page = (ROOT / "compare.html").read_text(encoding="utf-8")
-    put(out, page.replace("/*DATA*/null", js(data), 1))
+    marker = '<script id="versions" type="application/json">null</script>'
+    if page.count(marker) != 1:
+        raise ValueError("对照页模板缺少唯一的数据位置")
+    put(
+        out,
+        page.replace(
+            marker,
+            '<script id="versions" type="application/json">' + js(data) + "</script>",
+            1,
+        ),
+    )
 
 
 def sample_video(doc, media, path, track=None):

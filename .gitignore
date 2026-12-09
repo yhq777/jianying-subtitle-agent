@@ -31,3 +31,5 @@ node_modules/
 /启动完成.html
 /离线资源/
 /.runtimes/
+
+!ui/icons.json

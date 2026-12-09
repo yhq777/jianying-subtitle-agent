@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="244" viewBox="0 0 1120 244" role="img" aria-labelledby="title desc">
+  <title id="title">剪映中英字幕助手</title>
+  <desc id="desc">按原声试排、逐句校对，交付剪映 SRT。示意音轨下方保留中英文字幕各自的切点。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".28"><stop stop-color="#15182f"/><stop offset="1" stop-color="#2a2657"/></linearGradient>
+    <linearGradient id="wave"><stop stop-color="#8275ff"/><stop offset=".56" stop-color="#baaeff"/><stop offset="1" stop-color="#8880e8"/></linearGradient>
+    <pattern id="ticks" width="16" height="8" patternUnits="userSpaceOnUse"><path stroke="#79749e" d="M.5 0v5"/></pattern>
+  </defs>
+  <rect width="1120" height="244" rx="22" fill="url(#bg)"/>
+  <g font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <g transform="translate(46 38) scale(.97)">
+      <rect width="40" height="40" rx="11" fill="#6959ed"/>
+      <path d="M9 16v6m5-10v12m5-16v15m5-11v8m5-5v4" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/>
+      <path d="M9 30h10m5 0h7" stroke="#c3ffdb" stroke-width="3.1" stroke-linecap="round"/>
+    </g>
+    <text x="101" y="64" fill="#beb7fa" font-weight="600" font-size="17" letter-spacing="2.4">SUBTITLE  /  AGENT</text>
+    <text x="44" y="144" font-size="49" font-weight="700" fill="#fff">剪映中英字幕助手</text>
+    <text x="47" y="194" font-size="22" fill="#d1d3e8">听原声，定语气，逐句校对后交付 SRT</text>
+    <g transform="translate(577 40)">
+      <rect width="496" y="16" height="7" fill="url(#ticks)"/>
+      <path d="M0 26h496" stroke="#514d75"/>
+      <g fill="#b8b2dc" font-size="12" font-family="monospace">
+        <text y="7">00:04</text><text x="226" y="7">00:08</text><text x="454" y="7">00:12</text>
+      </g>
+      <g stroke="url(#wave)" stroke-width="4" stroke-linecap="round">
+        <path d="M2 68v4m8-10v16m8-23v30m8-40v50m8-45v40m8-30v20m8-14v8m8-15v22m8-37v52m8-39v26m8-20v14m8-22v30m8-45v60m8-51v42m8-33v24m8-17v10m8-7v4m8-5v6m8-7v8m8-12v16m8-28v40m8-33v26m8-37v48m8-57v66m8-50v34m8-37v40m8-30v20m8-16v12m8-33v54m8-61v68m8-50v32m8-41v50m8-37v24m8-18v12m8-8v4m8-6v8m8-7v6m8-12v18m8-24v30m8-23v16m8-25v34m8-45v56m8-64v72m8-55v38m8-31v24m8-18v12m8-8v4m8-4v4m8-9v14m8-19v24m8-34v44m8-36v28m8-42v56m8-46v36m8-27v18m8-12v6m8-9v12m8-18v24m8-35v46m8-38v30m8-23v16m8-13v10m8-8v6m8-5v4"/>
+      </g>
+      <g fill="#6555d2"><rect y="120" width="115" height="22" rx="5"/><rect x="122" y="120" width="155" height="22" rx="5" fill="#a79aff"/><rect x="284" y="120" width="212" height="22" rx="5"/></g>
+      <g fill="#41777c"><rect y="148" width="190" height="22" rx="5"/><rect x="197" y="148" width="163" height="22" rx="5" fill="#78c7b0"/><rect x="367" y="148" width="129" height="22" rx="5"/></g>
+      <path d="M212 20v158" stroke="#c5ffeb" stroke-width="2"/>
+      <path d="M205 16h14v7l-7 6-7-6z" fill="#c5ffeb"/>
+    </g>
+  </g>
+</svg>

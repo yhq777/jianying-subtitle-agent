@@ -1,0 +1,46 @@
+<header class="top">
+  <div class="top-inner">
+    [[brand]]
+    <div class="tools">
+      <span class="lock">[[icon:shield]] 本机运行</span><span class="pill">{{key}} · v0.4.0</span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero">
+    <div class="ready">[[icon:check-circle]] 运行环境已就绪</div>
+    <h2>两套语音模型都准备好了</h2>
+    <p>{{notice}}</p>
+    <nav>
+      {{result}}<a class="btn" href="待转写/">[[icon:file]] 打开待转写文件夹</a
+      ><a class="try" href="review.html">练习校对 [[icon:arrow]]</a>
+    </nav>
+  </section>
+  <div class="split">
+    <section class="card handoff">
+      <h2>把第一版交给 Agent</h2>
+      <p>
+        请先确认公司允许 Agent 访问哪些资料。获准后，在 Agent 中选择解压后的整个文件夹，把下面这段话发给它。
+      </p>
+      <textarea id="prompt" readonly aria-label="发给 Agent 的话" rows="6">
+请先读 skills/subtitle-studio/SKILL.md 和传媒版操作.md。已通过「{{entry}}」完成本机配置，使用它的 run 子命令，{{handoff}}不要另装 Python 或模型。先问我新建还是修订、本片语言与轨道、风格和专名。音视频留在本机，文字外发前先确认权限。交叉核对专名、插话和正反义，挑两小段试排，等我确认后再做全片。</textarea
+      >
+      <div class="tools">
+        <button class="primary" id="copy">[[icon:copy]] 复制给 Agent</button
+        ><span class="sub" role="status" id="status"></span>
+      </div>
+    </section>
+    <aside class="card">
+      <h2>继续制作</h2>
+      <h3>已有字幕要修订</h3>
+      <p>把同版 SRT 放进「素材」，告诉 Agent 你要修订。只改几个字，可直接在校对页打开 SRT。</p>
+      <h3>下次做新片</h3>
+      <p>把上一个文件移出「待转写」，换入一份新素材，再双击「{{entry}}」。同一台电脑可以复用模型。</p>
+      <nav>
+        <a href="先读我.html">[[icon:book]] 查看制作与剪映导入说明</a
+        ><a href="review.html">[[icon:edit]] 打开校对页</a>
+      </nav>
+    </aside>
+  </div>
+  <footer>页面不会自动发送项目。若仅允许文字外发，请另建工作区，只放获准的文本和工具。</footer>
+</main>

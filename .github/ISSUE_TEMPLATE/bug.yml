@@ -1,0 +1,35 @@
+name: 使用问题
+description: 反馈启动、转写、字幕校对或剪映导入问题
+title: "[问题] "
+body:
+  - type: markdown
+    attributes:
+      value: "这里是公开仓库。请用随包练习或虚构短句复现，勿上传客户片段、完整日志、交接 HTML、密钥或内部链接。"
+  - type: dropdown
+    id: edition
+    attributes:
+      label: 工具版本
+      options: [传媒版, 自动化版, 源码]
+    validations:
+      required: true
+  - type: input
+    id: platform
+    attributes:
+      label: 发布版本与使用环境
+      placeholder: "例如 v0.4.0，Windows 11，Edge。涉及剪映时附专业版版本号"
+    validations:
+      required: true
+  - type: dropdown
+    id: stage
+    attributes:
+      label: 出现在哪一步
+      options: [启动与下载, 识别与交叉复核, 翻译与试排, 校对与回听, 导出与剪映导入, 其他]
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 请写明打开的文件、点击的按钮或运行的命令，以及期望和实际结果。
+    validations:
+      required: true

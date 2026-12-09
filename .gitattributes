@@ -1,2 +1,6 @@
 *.cmd text eol=crlf
 *.command text eol=lf
+/review.html linguist-generated=true
+/compare.html linguist-generated=true
+/先读我.html linguist-generated=true
+/launcher/welcome.html linguist-generated=true
