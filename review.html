@@ -1,0 +1,168 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>逐句校对 · 中英字幕</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#1c3435;font:15px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:1370px;margin:auto;padding:22px 30px 36px}header,.flex,.actions,.rowhead,.spread{display:flex;flex-wrap:wrap;align-items:center;gap:9px}header,.spread{justify-content:space-between}header{margin-bottom:18px}h1{font-size:24px;line-height:1.3;letter-spacing:-.5px;margin:0 0 3px}small,.sub{color:#536b69;font-size:13px}button,.file,select,input,textarea{font:inherit;color:inherit;border:1px solid #cad6d0;border-radius:7px;background:white;padding:8px 12px}button,.file,select{font-size:14px;font-weight:560;cursor:pointer}button:hover,.file:hover{border-color:#127365;background:#e5f2ea}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:#076957;color:white;border-color:#076957}.primary:hover{background:#055446;color:white}.file input{display:none}section,aside{background:white;border:1px solid #dce2de;border-radius:13px;min-width:0}section{padding:18px 22px}aside{overflow:hidden;align-self:start}.workspace{display:grid;grid-template-columns:minmax(280px,32%) minmax(0,1fr);gap:16px}.filters{padding:15px 15px 12px;border-bottom:1px solid #e1e7e2}.filters input{margin-top:10px;width:100%}#rows{max-height:68vh;min-height:220px;overflow:auto}#rows button{display:block;width:100%;border:0;border-radius:0;border-bottom:1px solid #edf0ed;padding:13px 16px;text-align:left;line-height:1.65;font-weight:450}#rows button.active{background:#e5f1ec;box-shadow:inset 4px 0 #087967}.rowhead{font:12px/1.5 ui-monospace,monospace;color:#56716c;margin-bottom:6px;justify-content:space-between}.ellipsis{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:15px}#rows em{font:normal 12px system-ui;color:#a14c16}#rows em.ok{color:#14715a}.banner{background:#e2eee9;border-radius:9px;padding:10px 15px;margin-bottom:15px;font-size:14px}.warn{color:#83431c;background:#fff2de;border:1px solid #f1dab5;border-radius:8px;padding:10px 14px;margin:12px 0;white-space:pre-wrap;overflow-wrap:anywhere}#player{display:block;width:100%;height:48px;margin:10px 0;max-height:35vh;background:#1b282b;border-radius:8px}#player.video{height:260px}#player[hidden],[hidden]{display:none!important}h2{margin:0;font-size:17px}h3{font-size:13px;font-weight:600;color:#52716b;margin:15px 0 4px}.text{font-size:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}.muted{color:#657572}textarea{width:100%;resize:vertical;display:block;padding:10px;font-size:18px;line-height:1.5;min-height:55px}input:focus,textarea:focus,button:focus-visible,select:focus{outline:2px solid #168176;outline-offset:1px}#why{margin:10px 0;color:#476561;font-size:14px;overflow-wrap:anywhere}#stamp{font:14px ui-monospace,monospace}#bottom{border-top:1px solid #dce2de;padding-top:14px;margin-top:14px}.bar{height:5px;background:#dce7e1;margin-top:11px;border-radius:8px;overflow:hidden}.bar div{background:#137c63;height:100%}#note{font-size:13px;margin:9px 0}#total{font-weight:650}details{margin-top:14px;font-size:14px}summary{cursor:pointer}#fileName{font-weight:650;color:#16584b}#gapRows div{padding:8px 0;border-bottom:1px solid #e2e7e5}#gapRows button{margin-right:8px}.status{font-size:14px;color:#16584b;margin:8px 0;min-height:22px}.error{color:#a83e18}.progress{font-variant-numeric:tabular-nums}.clip{color:#0b695e}#source:empty:before{content:"没有对应原文，请回听";color:#904718}#mode{font-size:12px;letter-spacing:1px;color:#0b7061}#track{max-width:140px}@media(max-width:810px){main{padding:14px}.workspace{grid-template-columns:1fr}#rows{max-height:192px;min-height:90px}section{padding:15px}header .actions{gap:6px}button,.file,select{padding:7px 10px}#player.video{height:165px}}
+</style></head><body><main>
+<header><div><h1>逐句校对</h1><small>中英字幕　/　文件仅在此页面处理</small></div>
+<div class="actions"><label class="file">打开校对稿<input id="load" type="file" accept=".json,.srt"></label><label class="file">选择音视频<input id="media" type="file" accept="audio/*,video/*,.wav,.mp4,.mov,.mp3,.m4a"></label><button id="save">保存进度</button><button id="demo">练习示例</button></div></header>
+<div id="banner" class="banner"></div>
+<div class="workspace"><aside><div class="filters"><div class="spread"><span id="total" class="progress"></span><select id="filter" aria-label="筛选"><option value="all">全部字幕</option><option value="risk">需复核</option><option value="todo">未确认</option><option value="changed">有修改</option><option value="done">已确认</option></select></div><div class="bar"><div id="bar"></div></div><input id="search" type="search" placeholder="搜索原文、译文、编号或时间" aria-label="搜索字幕"></div><div id="rows"></div></aside>
+<section><div class="spread"><h2 id="title"></h2><span id="mode"></span></div>
+<div class="spread" style="margin:12px 0"><span id="stamp"></span><div class="actions"><button id="play" class="clip">▶ 回听前后 2 秒</button><select id="rate" aria-label="播放速度"><option value="1">1.0 倍</option><option value="0.8">0.8 倍</option><option value="0.6">0.6 倍</option></select></div></div>
+<video controls hidden id="player" preload="metadata"></video>
+<div class="sub" id="mediaName">未选择媒体。回听时请选择与字幕起点一致的本机音视频。</div>
+<h3>原声对照</h3><div id="source" class="text"></div>
+<div id="oldBox"><h3>上版字幕</h3><div id="old" class="text muted"></div></div>
+<div class="warn" id="risk"></div>
+<div id="plans"></div><div id="zhBox"><h3 class="spread"><label for="zh">中文上屏稿</label><span id="zhLen"></span></h3><textarea rows="2" id="zh"></textarea></div>
+<div id="enBox"><h3 class="spread"><label for="en">英文上屏稿</label><span id="enLen"></span></h3><textarea rows="2" id="en"></textarea></div>
+<div id="why"></div>
+<div class="spread"><div class="actions"><button id="prev">上一条</button><button id="next">下一条</button></div><button class="primary" id="confirm">确认并继续</button></div>
+<div id="bottom"><div class="spread"><div class="actions"><select id="track" aria-label="导出轨道"></select><button id="draft">导出建议稿 SRT</button></div><button id="final" class="primary">导出定稿 SRT</button></div>
+<div id="note" class="sub"></div><div id="msg" role="status" class="status"></div></div>
+<details id="gapBox" hidden><summary id="gapSummary"></summary><div id="gapRows"></div></details>
+<details><summary>如何回听、保存和导入剪映</summary><p>打开 Agent 给你的 JSON 校对稿，或打开单轨 SRT 直接改字。选择同一剪辑版本的音视频，点回听，在句首前和句尾后各听两秒。数字、品牌和正反义要对原声。若需补句或重切，把进度 JSON 交回 Agent。</p><p>点击「保存进度」下载含修改的 JSON，下次用「打开校对稿」继续。页面不会自动保存，媒体要重新选。导出 UTF-8 SRT 后，复制剪映工程，在文本或字幕区域找「本地字幕」「导入字幕」，放到同版音轨起点，隐藏旧轨，核对首中尾三处同步。</p></details>
+</section></div></main><script id="seed" type="application/json">{"version": 1, "mode": "原声重切", "profile": {"style": "访谈", "maxZh": 16, "maxEn": 46, "punctuation": "中文单行，去句读，保留英文词间空格、品牌连字符、20%、3.5 和单位。英文按自然语法。", "order": "zh-en", "glossary": {"Echo Air": "Echo Air"}, "notes": "准确保留测试条件、上限和比较关系。数字、否定和上市时间逐项复核。"}, "tracks": ["zh"], "sampleIds": [1, 2], "rows": [{"id": 1, "start": 0, "end": 2400, "source": "先看一下新款耳机。", "refs": [1], "old": "先看一下新款耳机。", "zh": "先看一下新款耳机", "en": "", "risk": "", "why": "去掉句末标点", "done": false, "oldIds": [1], "plans": []}, {"id": 2, "start": 2400, "end": 5600, "source": "I mean, we're not quite there yet.", "refs": [2], "old": "我的意思是，我们还不完全在那里。", "zh": "我们还差一点", "en": "", "risk": "", "why": "说的是进度，避免把 there 译成地点", "done": false, "oldIds": [2], "plans": []}, {"id": 3, "start": 5600, "end": 9400, "source": "In our lab, Echo Air lasted up to 20% longer.", "refs": [3], "old": "EchoAir 续航提升了 20%。", "zh": "实验室测得Echo Air续航最多延长20%", "en": "", "risk": "", "why": "补回测试条件和上限。品牌名保留词间空格。建议申请重切。", "done": false, "oldIds": [3], "plans": []}, {"id": 4, "start": 9400, "end": 12300, "source": "We can [now / not] ship in May.", "refs": [4], "old": "我们五月肯定能发货。", "zh": "关于五月发货的安排", "en": "", "risk": "now 和 not 关系到能否发货。练习未附原音，A、B 只演示操作。", "why": "暂用中性过渡句，尚未说明能否发货。务必核实后替换。", "done": false, "oldIds": [4], "plans": [{"when": "now", "zh": "我们现在能在五月发货了", "action": "把第 4 条改成能发货的说法，保留五月。"}, {"when": "not", "zh": "我们五月没法发货", "action": "把第 4 条改成否定句，删掉旧稿的肯定承诺。"}]}], "gaps": [], "phase": "全片", "oldAxis": [{"id": 1, "start": 0, "end": 2400, "text": "先看一下新款耳机。"}, {"id": 2, "start": 2400, "end": 5600, "text": "我的意思是，我们还不完全在那里。"}, {"id": 3, "start": 5600, "end": 9400, "text": "EchoAir 续航提升了 20%。"}, {"id": 4, "start": 9400, "end": 12300, "text": "我们五月肯定能发货。"}], "instructions": "虚构练习。第 3 条保留宣传条件，第 4 条演示 A / B 预案。示例没有录音。"}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), set=(id,s)=>$(id).textContent=s, langs=['zh','en'], labels={zh:'中文',en:'英文',bi:'中英双语',source:'原声对照'};
+let doc,ix=0,dirty=false,url='',stop=0,name='',visible=[],stats=[];
+const row=()=>doc.rows[ix], active=k=>doc.tracks.includes(k)||doc.tracks.includes('bi');
+const time=t=>[Math.floor(t/3600000),Math.floor(t/60000)%60,Math.floor(t/1000)%60].map(x=>String(x).padStart(2,'0')).join(':')+','+String(t%1000).padStart(3,'0');
+const msg=(s,err=false)=>{set('msg',s);$('msg').classList.toggle('error',err)};
+function cue(r,k){return k==='bi'?(doc.profile.order==='en-zh'?['en','zh']:['zh','en']).map(a=>r[a].trim()).join('\n'):r[k].trim()}
+function flags(r){
+ let issues=r.risk?[r.risk]:r.plans?.length?["请回听后确定候选"]:[];
+ for(let k of langs)if(active(k)){
+  let t=r[k].trim(),n=Array.from(t).length,lim=k==='zh'?doc.profile.maxZh:doc.profile.maxEn;
+  if(!t)issues.push(labels[k]+'尚未填写');
+  if(lim&&t.split('\n').some(x=>Array.from(x).length>lim))issues.push(labels[k]+'超出每行 '+lim+' 字，请精简或向 Agent 申请重切');
+  if(k==='zh'&&n*1000/(r.end-r.start)>9)issues.push('中文阅读速度偏快');
+  if(/待回听|待确认|待核|听不清|\[.*?\/.*?\]/.test(t))issues.push('上屏稿含未决标记');
+ }
+ if(r.end-r.start>7000)issues.push('停留超过 7 秒');
+ if(r.end-r.start<700)issues.push('停留不足 0.7 秒');
+ return [...new Set(issues)]
+}
+function invalid(r){return langs.some(k=>active(k)&&(!r[k].trim()||/待回听|待确认|待核|听不清|\[.*?\/.*?\]|\n\s*\n/.test(r[k])))}
+function check(d){
+ if(!d||!Array.isArray(d.rows)||!d.rows.length||!d.profile||!Array.isArray(d.tracks)||!d.tracks.length||d.tracks.some(k=>!Object.keys(labels).includes(k)))throw Error('请打开本工具的校对 JSON 或带时间码的 SRT。');
+ let end=0,ids=new Set;
+ for(let r of d.rows){
+  if(![r.start,r.end,r.id].every(Number.isSafeInteger)||ids.has(r.id)||r.start<end||r.start>=r.end)throw Error('编号或时间异常，请先检查第 '+r.id+' 条。');
+  end=r.end;ids.add(r.id);
+  for(let k of ['zh','en','old','source','risk','why'])if(typeof r[k]!=='string')throw Error('校对稿缺少字段 '+k);
+  r.done=r.done===true;
+ }
+ if(d.rows.some(r=>r.plans&&(!Array.isArray(r.plans)||r.plans.some(p=>!p||typeof p.when!=='string'||typeof p.action!=='string'))))throw Error('候选方案格式错误');d.gaps??=[];if(!Array.isArray(d.gaps)||d.gaps.some(g=>!Number.isSafeInteger(g.start)||!Number.isSafeInteger(g.end)||typeof g.text!=='string'))throw Error('漏句列表格式错误');
+ return d
+}
+function loadDoc(d,title){
+ check(d);doc=d;name=title;ix=0;dirty=false;$('search').value='';$('filter').value='all';clearMedia();
+ let t=$('track');t.replaceChildren();for(let k of d.tracks)t.add(new Option(labels[k],k));
+ set('banner',title+'　·　'+d.mode+'　·　'+d.phase+'　·　'+d.profile.style+'　｜　'+(d.instructions||'先筛选「需复核」，改好后逐条确认。离开前请保存进度。'));
+ set('mode',d.tracks.map(k=>labels[k]).join(' / '));$('gapBox').hidden=!d.gaps.length;set('gapSummary','有 '+d.gaps.length+' 条原声未匹配，请交回 Agent 处理');$('gapRows').replaceChildren();
+ for(const g of d.gaps){let el=document.createElement('div'),b=document.createElement('button');b.textContent='▶ '+time(g.start);b.onclick=()=>play(g);el.append(b,document.createTextNode(g.text));$('gapRows').append(el)}
+ msg('');draw()
+}
+function refresh(){
+ stats=doc.rows.map(flags);
+ const n=doc.rows.length,done=doc.rows.filter(r=>r.done).length,risks=stats.filter((a,i)=>a.length&&!doc.rows[i].done).length;
+ set('total',done+' / '+n+' 已确认');$('bar').style.width=(100*done/n)+'%';
+ const q=$('search').value.trim().toLowerCase(),f=$('filter').value;
+ visible=[];const list=$('rows'),frag=document.createDocumentFragment();
+ doc.rows.forEach((r,i)=>{
+  let shown=f==='all'||(f==='risk'&&stats[i].length&&!r.done)||(f==='todo'&&!r.done)||(f==='done'&&r.done)||(f==='changed'&&r.old&&r.old!==(r.zh||r.en));
+  if(!shown||q&&![r.id,r.zh,r.en,r.old,r.source,time(r.start)].join(' ').toLowerCase().includes(q))return;
+  visible.push(i);let b=document.createElement('button'),head=document.createElement('span'),text=document.createElement('span'),em=document.createElement('em');
+  b.className=i===ix?'active':'';head.className='rowhead';text.className='ellipsis';head.textContent='#'+r.id+'  '+time(r.start).slice(0,8);em.textContent=r.done?'已确认':stats[i].length?'需复核':'未确认';if(r.done)em.className='ok';head.append(em);text.textContent=r.zh||r.en||r.source||'（未填写）';b.append(head,text);b.onclick=()=>{ix=i;draw()};frag.append(b)
+ });
+ if(!visible.length)frag.append(document.createTextNode('　没有符合条件的字幕'));
+ list.replaceChildren(frag);
+ let locked=doc.phase!=='全片'||doc.gaps.length>0||!!(doc.unmatchedOld?.length&&!doc.oldGapsChecked)||!!risks||doc.rows.some(invalid)||$('track').value==='source';
+ $('final').disabled=locked;
+ set('note',(doc.unmatchedOld?.length&&!doc.oldGapsChecked?'有未对应的旧句，请查旧句到新句对照，交由 Agent 核实。':'')+(doc.phase==='试排'?'试排只供确认风格。':'')+'待复核 '+risks+' 条，未匹配 '+doc.gaps.length+' 条。'+($('track').value==='source'?'原声请使用 Agent 单独交付的 source.srt。':locked?'处理疑点与空译后才能定稿。':'仍建议抽查其余字幕。'));
+ $('draft').disabled=$('track').value==='source';
+}
+function showFlags(){
+ let r=row();for(let k of langs)set(k+'Len',Array.from(r[k]).length+' 字符');
+ let a=flags(r);set('risk',(r.done?'已人工确认　':'')+a.join('　·　'));$('risk').hidden=!a.length;
+ set('confirm',r.done?'撤销确认':'确认并继续')
+}
+function draw(){
+ let r=row();set('title','第 '+r.id+' 条');set('stamp',time(r.start)+' → '+time(r.end)+'　'+((r.end-r.start)/1000).toFixed(2)+' 秒');
+ set('source',r.source);
+ $('plans').replaceChildren();for(const [i,p] of (r.plans||[]).entries()){
+  const line=document.createElement('div'),btn=document.createElement('button');
+  line.style.marginBottom='8px';btn.textContent='采用 '+(i?'B':'A')+' · '+p.when;btn.onclick=()=>{for(const k of langs)if(active(k)&&p[k]){r[k]=p[k];$(k).value=p[k]}r.done=false;dirty=true;showFlags();refresh();msg('已填入候选，请对照录音核实并手动确认。')};
+  line.append(btn,document.createTextNode('　'+[p.zh,p.en].filter(Boolean).join(' / ')+'　'+p.action));$('plans').append(line)
+ }$('oldBox').hidden=!r.old;set('old',r.old);set('why',r.why?'校对说明　'+r.why:'');
+ for(let k of langs){$(k+'Box').hidden=!active(k);$(k).value=r[k]}
+ refresh();showFlags();let b=$('rows').querySelector('.active'),l=$('rows');if(b){let y=b.getBoundingClientRect().top-l.getBoundingClientRect().top;if(y<0||y+b.offsetHeight>l.clientHeight)l.scrollTop+=y-45}
+}
+function move(delta){
+ let next=delta>0?visible.find(i=>i>ix):visible.slice().reverse().find(i=>i<ix);
+ if(next!==undefined){ix=next;draw()}else msg('已到当前列表边界，可以切换筛选条件。')
+}
+function clearMedia(){
+ const v=$('player');v.pause();v.removeAttribute('src');v.load();v.hidden=true;stop=0;if(url)URL.revokeObjectURL(url);url='';$('media').value='';set('mediaName','未选择媒体。回听时请选择与字幕起点一致的本机音视频。')
+}
+function play(r){
+ const v=$('player');if(!url)return msg('请先选择同版音视频，文件只在本机打开。',true);
+ if(!Number.isFinite(v.duration)||r.start/1000>v.duration)return msg('暂时不能定位。请核对媒体版本、时长和浏览器支持的格式。',true);
+ v.currentTime=Math.max(0,r.start/1000-2);stop=r.end/1000+2;v.playbackRate=+$('rate').value;v.play().catch(()=>msg('播放失败，请尝试 WAV、MP3 或 H.264 MP4。',true))
+}
+$('media').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;clearMedia();url=URL.createObjectURL(f);let v=$('player');v.src=url;v.hidden=false;v.className=f.type.startsWith('video')?'video':'';set('mediaName',f.name);msg('');
+ v.onloadedmetadata=()=>{if(v.duration+0.3<doc.rows.at(-1).end/1000)msg('媒体比字幕短，请确认是同一剪辑版本。',true)};
+ v.onerror=()=>{if(url)msg('浏览器无法播放此编码，请先转为 WAV 或 MP4。',true)}
+};
+$('player').ontimeupdate=()=>{if(stop&&$('player').currentTime>=stop){$('player').pause();stop=0}};
+$('rate').onchange=()=>$('player').playbackRate=+$('rate').value;
+$('play').onclick=()=>play(row());$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+for(let k of langs)$(k).oninput=()=>{row()[k]=$(k).value;row().done=false;dirty=true;showFlags();refresh();msg('有未保存的修改。')};
+$('confirm').onclick=()=>{
+ let r=row();if(!r.done&&invalid(r))return msg('请先填入已核实的字幕，移除待回听标记和空行。',true);
+ r.done=!r.done;dirty=true;let now=r.done;draw();msg(now?'已确认，离开前记得保存进度。':'已撤销确认。');if(now)move(1)
+};
+for(let id of ['filter','search'])$(id).oninput=()=>{refresh();if(visible.length&&!visible.includes(ix)){ix=visible[0];draw()}};
+$('track').onchange=refresh;
+function download(content,filename,type){
+ const u=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
+ msg('已请求下载 '+filename+'，请在浏览器下载列表核对。')
+}
+function exportSrt(isFinal){
+ let k=$('track').value;if(k==='source'||isFinal&&$('final').disabled)return;
+ let lines=[];
+ for(let r of doc.rows){
+  if(langs.some(l=>(k===l||k==='bi')&&!r[l].trim())||/\n\s*\n/.test(cue(r,k)))return msg('第 '+r.id+' 条缺文字或含空行，请先修正。',true);
+  lines.push(r.id+'\n'+time(r.start)+' --> '+time(r.end)+'\n'+cue(r,k))
+ }
+ download('\ufeff'+(lines.join('\n\n')+'\n').replace(/\r?\n/g,'\r\n'),(isFinal?'定稿_':'建议稿_')+labels[k]+'.srt','text/plain;charset=utf-8')
+}
+$('draft').onclick=()=>exportSrt(false);$('final').onclick=()=>exportSrt(true);
+$('save').onclick=()=>{download(JSON.stringify(doc,null,2),'字幕校对进度.json','application/json');dirty=false};
+function fromSrt(text,language){
+ const ms=t=>t.split(/[:,.]/).reduce((n,v,i)=>n+Number(v)*[3600000,60000,1000,1][i],0);
+ let rows=text.trim().split(/\n[ \t]*\n+/).map((block,i)=>{
+  const a=block.split('\n'),m=a[1]?.match(/^(\d{2,}:[0-5]\d:[0-5]\d[,.]\d{3})\s*-->\s*(\d{2,}:[0-5]\d:[0-5]\d[,.]\d{3})$/);
+  if(!m||!/^\d+$/.test(a[0])||a.length<3)throw Error('第 '+(i+1)+' 条缺编号、时间码或正文。');
+  let t=a.slice(2).join('\n').trim();return {id:+a[0],start:ms(m[1]),end:ms(m[2]),old:t,source:'仅载入现有字幕，原声请听同版媒体',zh:'',en:'',[language]:t,why:'',risk:'',done:false,refs:[]}
+ });
+ return {version:1,mode:'单轨改字',phase:'全片',profile:{style:'原时间轴',maxZh:16,maxEn:46},tracks:[language],rows,gaps:[]}
+}
+function replaceOK(){return !dirty||confirm('当前修改尚未保存。确定放弃并打开其他文件吗？')}
+$('load').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f||!replaceOK())return;
+ try{let s=new TextDecoder('utf-8',{fatal:true}).decode(await f.arrayBuffer()).replace(/\r\n?/g,'\n');
+ let d;if(/\.srt$/i.test(f.name)){let k=prompt('这是要直接修改的单轨字幕。中文输入 zh，英文输入 en。若要做双语翻译，请打开 Agent 生成的 JSON。');if(!k)return;if(!langs.includes(k))throw Error('请指定 zh 或 en');d=fromSrt(s,k)}
+ else d=JSON.parse(s);loadDoc(d,f.name)
+ }catch(err){msg('打开失败。'+err.message,true)}
+};
+function seed(){loadDoc(JSON.parse($('seed').textContent),'随附校对稿')}
+$('demo').onclick=()=>{if(replaceOK())seed()};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=''}};
+seed()
+</script></body></html>

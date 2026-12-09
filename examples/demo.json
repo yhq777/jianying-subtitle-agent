@@ -1,0 +1,139 @@
+{
+  "version": 1,
+  "mode": "原声重切",
+  "profile": {
+    "style": "访谈",
+    "maxZh": 16,
+    "maxEn": 46,
+    "punctuation": "中文单行，去句读，保留英文词间空格、品牌连字符、20%、3.5 和单位。英文按自然语法。",
+    "order": "zh-en",
+    "glossary": {
+      "Echo Air": "Echo Air"
+    },
+    "notes": "准确保留测试条件、上限和比较关系。数字、否定和上市时间逐项复核。"
+  },
+  "tracks": [
+    "zh"
+  ],
+  "sampleIds": [
+    1,
+    2
+  ],
+  "rows": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 2400,
+      "source": "先看一下新款耳机。",
+      "refs": [
+        1
+      ],
+      "old": "先看一下新款耳机。",
+      "zh": "先看一下新款耳机",
+      "en": "",
+      "risk": "",
+      "why": "去掉句末标点",
+      "done": false,
+      "oldIds": [
+        1
+      ],
+      "plans": []
+    },
+    {
+      "id": 2,
+      "start": 2400,
+      "end": 5600,
+      "source": "I mean, we're not quite there yet.",
+      "refs": [
+        2
+      ],
+      "old": "我的意思是，我们还不完全在那里。",
+      "zh": "我们还差一点",
+      "en": "",
+      "risk": "",
+      "why": "说的是进度，避免把 there 译成地点",
+      "done": false,
+      "oldIds": [
+        2
+      ],
+      "plans": []
+    },
+    {
+      "id": 3,
+      "start": 5600,
+      "end": 9400,
+      "source": "In our lab, Echo Air lasted up to 20% longer.",
+      "refs": [
+        3
+      ],
+      "old": "EchoAir 续航提升了 20%。",
+      "zh": "实验室测得Echo Air续航最多延长20%",
+      "en": "",
+      "risk": "",
+      "why": "补回测试条件和上限。品牌名保留词间空格。建议申请重切。",
+      "done": false,
+      "oldIds": [
+        3
+      ],
+      "plans": []
+    },
+    {
+      "id": 4,
+      "start": 9400,
+      "end": 12300,
+      "source": "We can [now / not] ship in May.",
+      "refs": [
+        4
+      ],
+      "old": "我们五月肯定能发货。",
+      "zh": "关于五月发货的安排",
+      "en": "",
+      "risk": "now 和 not 关系到能否发货。练习未附原音，A、B 只演示操作。",
+      "why": "暂用中性过渡句，尚未说明能否发货。务必核实后替换。",
+      "done": false,
+      "oldIds": [
+        4
+      ],
+      "plans": [
+        {
+          "when": "now",
+          "zh": "我们现在能在五月发货了",
+          "action": "把第 4 条改成能发货的说法，保留五月。"
+        },
+        {
+          "when": "not",
+          "zh": "我们五月没法发货",
+          "action": "把第 4 条改成否定句，删掉旧稿的肯定承诺。"
+        }
+      ]
+    }
+  ],
+  "gaps": [],
+  "phase": "全片",
+  "oldAxis": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 2400,
+      "text": "先看一下新款耳机。"
+    },
+    {
+      "id": 2,
+      "start": 2400,
+      "end": 5600,
+      "text": "我的意思是，我们还不完全在那里。"
+    },
+    {
+      "id": 3,
+      "start": 5600,
+      "end": 9400,
+      "text": "EchoAir 续航提升了 20%。"
+    },
+    {
+      "id": 4,
+      "start": 9400,
+      "end": 12300,
+      "text": "我们五月肯定能发货。"
+    }
+  ]
+}

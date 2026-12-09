@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,400
+先看一下新款耳机。
+
+2
+00:00:02,400 --> 00:00:05,600
+I mean, we're not quite there yet.
+
+3
+00:00:05,600 --> 00:00:09,400
+In our lab, Echo Air lasted up to 20% longer.
+
+4
+00:00:09,400 --> 00:00:12,300
+We can [now / not] ship in May.
