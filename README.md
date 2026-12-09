@@ -4,19 +4,29 @@
 
 | 如果你是 | 从这里开始 | 需要准备 |
 | --- | --- | --- |
-| 剪辑、编导、制片 | [下载传媒版](https://github.com/yhq777/jianying-subtitle-agent/releases/latest/download/subtitle-studio.zip)，解压后双击「先读我.html」 | 用浏览器试练习。正式制作使用获准的文件型 Agent |
+| 剪辑、编导、制片 | [下载传媒版](https://github.com/yhq777/jianying-subtitle-agent/releases/latest/download/subtitle-studio.zip)，解压后双击对应系统的启动文件 | 用浏览器试练习。正式制作使用获准的文件型 Agent |
 | 熟悉 AI 和命令行的用户 | [下载自动化版](https://github.com/yhq777/jianying-subtitle-agent/releases/latest/download/subtitle-pro.zip)，看下方命令 | Python 3.11 或 3.12，可选 Node.js、模型和 API |
 | 想看版本说明或校验文件 | [查看发布页](https://github.com/yhq777/jianying-subtitle-agent/releases/latest) | 两个 ZIP 共用核心，任选其一 |
 
-预览版 v0.2.0。与剪映、CapCut 及字节跳动无隶属关系。项目不包含模型权重、客户音视频或 API 凭证。下载包里的练习均为虚构。
+预览版 v0.3.0。与剪映、CapCut 及字节跳动无隶属关系。项目不包含模型权重、客户音视频或 API 凭证。下载包里的练习均为虚构。
 
-## 传媒版从这里开始
+## 传媒版双击启动
 
-[传媒版操作手册](传媒版操作.md) 给出了从本机双模型识别、专名和插话核对、换窗复听、跨段试排，到交接 ZIP 和两版同声对照的命令。让能执行本机命令的 Agent 阅读随包的技能与手册。运行 `python tools/studio.py demo --out 练习` 可以先用虚构译文检查交接链路，无需模型和密钥。
+下载发布页的 `subtitle-studio.zip`，完整解压到可写的本地文件夹。请选发布附件，GitHub 自动生成的 Source code 不带便携环境。传媒版不需要事先安装 Python、FFmpeg、模型管理器或编程工具。只改已有字幕时可以直接打开 `review.html`，无需下载模型。
 
-正式录音默认用两套不同的 Whisper 模型分别识别。两者可能一起听错，不能认证姓名或自动区分说话人。候选词表、分歧和回听片段只作证据。翻译、断句、专业资料核对由获准的 Agent 和校对员负责。试听页和对照页可包含客户录音，只能交给获准人员。
+| 系统 | 双击哪个文件 |
+| --- | --- |
+| Windows 10 22H2 / 11，Intel 或 AMD 64 位 | `双击启动-Windows.cmd` |
+| Apple 芯片 Mac，macOS 14 起 | `双击启动-Mac.command` |
+| Intel Mac，macOS 13 起 | `双击启动-Mac.command` |
 
-下方技术说明保留单模型、云识别和剪映 CLI 等独立用法。要复现双模型传媒版，请走上面的操作手册。
+1. 首次预留 5 GB 本地空间，需下载约 2.2 GB。自动解压随包 Python，安装对应的依赖并验证 small 与 large-v3-turbo 两套多语模型。默认 CPU，建议 16 GB 内存。启动窗口会显示进度，下载中断后重新双击。
+2. 看到“启动完成”后，将一个音视频文件放进「待转写」，再双击同一个启动文件。也可以首次就放入。它会在本机跑双模型识别，记录结果到「本机转写」。未放文件时只准备环境，多份文件时不会擅自挑选。初稿和差异供核听使用。
+3. 从启动完成页复制话术，将解压目录交给获准使用的文件型 Agent，确认语种、风格、专名及样片后再做全片。启动器不安装在线 Agent，不申请账号，不代发素材。在线 Agent 处理文本仍需满足公司的保密要求。
+
+运行环境放在当前用户目录，不改系统 Python、PATH 或全局 pip 设置。依赖优先走清华和阿里镜像，模型优先走魔搭。无法下载时会切换备用站点，国内网络策略因单位而异。严格内网可让 IT 按[传媒版操作手册](传媒版操作.md)制作一次离线资源包。所有安装文件和模型都有固定 SHA-256，见[来源和许可](launcher/NOTICE.md)。
+
+下方命令行说明供开发者和自动化版用户参考。传媒版用户按上面三步即可，遇到系统安全拦截请按公司规定核验来源，勿关闭系统安全防护。
 
 ## 第一次试用
 
@@ -135,6 +145,6 @@ npx --no-install capcut import-srt "草稿副本" delivery/建议稿_zh.srt --tr
 
 ## 验证和开发
 
-在源码目录执行 `python -m unittest discover -s tests -v`。测试使用虚构数据及模拟网络响应，覆盖时间、试排确认、旧新映射、双语、A/B、上传开关和重切。用 `python build.py` 生成两个独立 ZIP。真实客户文件放仓库外。不要提交素材、工作目录、账号、密钥或模型。
+在源码目录执行 `python -m unittest discover -s tests -v`。测试使用虚构数据及模拟网络响应，覆盖时间、试排确认、旧新映射、双语、A/B、上传开关和重切。用 `python build.py` 生成两个独立 ZIP。构建时会下载并核验运行文件，也可用 `--runtime-dir` 指向预置的三个 tar.gz 和 filelock wheel。真实客户文件放仓库外。不要提交素材、工作目录、账号、密钥或模型。
 
-实测范围包括 macOS 本机语音识别片段、Chrome 校对与 SRT 下载、CLI 隔离模板回读。Windows、目标剪映专业版的打开与字效、云端识别和付费模型的真实响应需要在部署环境用获准样片验收。没有跨模型准确率排名。项目代码使用 MIT，依赖、模型和在线服务各自适用其许可及条款。
+macOS 上已测本机语音识别、Chrome 校对与 SRT 下载、CLI 隔离模板回读。Windows 一键版尚需实机验收。目标剪映专业版的打开与字效、云端识别和付费模型的真实响应需要在部署环境用获准样片验收。没有跨模型准确率排名。项目代码使用 MIT，依赖、模型和在线服务各自适用其许可及条款。

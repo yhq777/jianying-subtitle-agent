@@ -24,3 +24,10 @@ node_modules/
 *.json
 !package*.json
 !examples/*.json
+!launcher/*.json
+/launcher/python/
+/待转写/
+/本机转写/
+/启动完成.html
+/离线资源/
+/.runtimes/

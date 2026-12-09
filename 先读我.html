@@ -1,14 +1,21 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>把一条片子交给字幕助手</title><style>*{box-sizing:border-box}html{scroll-behavior:smooth;color:#182f30;background:#f6f6f1;font:16px/1.8 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}body{max-width:1030px;margin:auto;padding:32px 48px 64px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header,footer{font-size:13px;font-weight:650;letter-spacing:1px}header{border-bottom:2px solid #174844;padding-bottom:14px}h1{font-size:clamp(30px,5vw,48px);letter-spacing:-1.4px;line-height:1.25;margin:38px 0 14px}h2{margin:42px 0 15px;border-top:1px solid #b7c9c0;padding-top:18px;line-height:1.45;font-size:25px;scroll-margin:10px}h3{font-size:18px;margin:24px 0 6px}h2 span,header b{color:#137969;margin-right:15px}p{margin:8px 0 12px}a{color:#046854;text-underline-offset:4px;overflow-wrap:anywhere}a:hover{color:#9b4217}.lead{font-size:19px;max-width:810px;color:#344f4c}nav{justify-content:flex-start;gap:8px 24px;margin:20px 0}nav a{text-decoration:none;font-weight:650;font-size:15px}strong,b{font-weight:690}ul,ol{padding-left:1.45em;margin:8px 0}li{margin-bottom:7px;padding-left:3px}li::marker{font-weight:650;color:#157460}.box,aside{padding:16px 22px;border-left:4px solid #167766;background:#e4efe8;margin:16px 0}.gold{background:#fff0d8;border-color:#ce8532}table{border-collapse:collapse;width:100%;font-size:15px;background:#fff}td,th{padding:12px 14px;border-bottom:1px solid #d9dfd8;text-align:left;vertical-align:top}th{background:#174844;color:white;font-weight:600}td:first-child{font-weight:650;width:21%}code{font:0.92em/1.6 ui-monospace,monospace;background:#e7ece9;border-radius:3px;padding:2px 4px;overflow-wrap:anywhere}.prompt{background:#fff;border:1px solid #c6d6cb;border-radius:10px;padding:18px;margin:10px 0 16px;white-space:pre-wrap;overflow-wrap:anywhere}.prompt button{float:right;margin:0 0 10px 14px}button{cursor:pointer;border:0;background:#14695a;padding:8px 15px;border-radius:6px;color:#fff;font:inherit;font-size:14px}button:hover{background:#19443c}details{border-bottom:1px solid #cdd7d0;padding:12px 0}summary{cursor:pointer;color:#126659;font-weight:650}footer{margin-top:45px;padding-top:18px;border-top:1px solid #b7c9c0;color:#45605b}.muted,small{font-size:14px;color:#45605b}label{display:block;margin:4px 0}input{accent-color:#177565}section{break-inside:auto}@media(max-width:650px){body{padding:20px 16px}td,th{padding:8px;font-size:14px}td:first-child{width:24%}h2{font-size:22px}}@media print{html{background:white;font-size:11pt}body{padding:0}nav,button{display:none}h2,h3{break-after:avoid}tr,.box,aside,.prompt{break-inside:avoid}h1{font-size:26pt}th{color:#173b32}details>*{display:block}}
-</style><body id="top"><header><b>字幕校对　/　传媒版　使用手册</b><span>2026.12.09　·　Windows / macOS</span></header><main><h1>把一条片子交给字幕助手</h1><p class="lead">剪辑负责判断意思和画面效果。Agent 负责整理原声、翻译、重切、列疑点和输出剪映字幕。先用随包的练习试一下，正式素材另开项目。</p>
-<nav><a href="#trial">先试校对页</a><a href="#agent">交给 Agent</a><a href="#sample">确认样片</a><a href="#review">听辨与交接</a><a href="#jy">导入剪映</a></nav>
-<aside>先把 ZIP 完整解压。Windows 右键选「全部解压」，Mac 双击 ZIP。不要在压缩包里直接编辑。工具离线打开，不会替你上传文件。在线 Agent 和云转写会向各自服务商发送你交给它们的内容。</aside>
+</style><body id="top"><header><b>字幕校对　/　传媒版　使用手册</b><span>v0.3.0　·　Windows / macOS</span></header><main><h1>把一条片子交给字幕助手</h1><p class="lead">剪辑负责判断意思和画面效果。Agent 负责整理原声、翻译、重切、列疑点和输出剪映字幕。先用随包的练习试一下，正式素材另开项目。</p>
+<nav><a href="#start">双击启动</a><a href="#trial">先试校对页</a><a href="#agent">交给 Agent</a><a href="#sample">确认样片</a><a href="#review">听辨与交接</a><a href="#jy">导入剪映</a></nav>
+<aside>先把 ZIP 完整解压。Windows 右键选「全部解压」，Mac 双击 ZIP。不要在压缩包里直接编辑。首次启动会联网下载依赖和语音模型，音视频在本机识别。在线 Agent 和云转写会向各自服务商发送你交给它们的内容。</aside>
+<h2 id="start">第一次使用，双击哪个文件？</h2>
+<p>确认下载的是发布页的 <b>subtitle-studio.zip</b>。不需要自己安装 Python、FFmpeg 或模型。只想先试改字幕，直接打开 <a href="review.html">练习页</a>，不会下载模型。</p>
+<table><tr><th>电脑</th><th>启动文件</th></tr><tr><td>Windows 10 22H2 / 11，Intel 或 AMD 64 位</td><td><b>双击启动-Windows.cmd</b></td></tr><tr><td>Mac，Apple 芯片 macOS 14 起，Intel macOS 13 起</td><td><b>双击启动-Mac.command</b></td></tr></table>
+<ol><li>在电脑上留出 <b>5 GB</b> 空间。已有素材时，把<b>一份</b>音视频放进「待转写」。不放文件也能先配置。</li>
+<li>双击上表中的文件。首次需要下载约 <b>2.2 GB</b>，会显示进度。看到“已就绪”再关闭启动窗口。被打断时直接重新双击，会复用已下载内容。多放了文件会提示你选择一份。</li>
+<li>浏览器会打开「启动完成.html」。如果没有自动打开，请自己双击该页面。若已放音视频，先看「查看本片分歧」，再复制话术交给 Agent。若尚未放入，放好后再双击启动文件。不要把原声识别稿直接当成上屏稿。</li></ol>
+<aside class="gold"><b>公司网络受限怎么办</b>　内部已附「离线资源」时按原步骤双击。若缺少文件，请技术同事按「传媒版操作.md」导出同版离线资源，放到启动文件旁。Windows 或 Mac 提示来源不明时，先核实发布包来源，按公司安全流程处理，不用关闭系统防护。Windows 若未显示扩展名，请用文件名包含 Windows 的启动文件。</aside>
 <h2 id="trial"><span>01</span>不用安装，先试一次校对</h2>
 <ol><li>双击 <a href="review.html">review.html</a>，用 Chrome 或 Edge 打开。看到“虚构练习”和 4 条字幕，说明打开成功。练习没有音频。</li>
 <li>点左侧第 3 条。在上版里，产品名少了空格，还丢了“实验室”和“最多”。新句保留了这两个条件。它比客户约定的长度长，因此标为需复核。可以让 Agent 按真正的停顿拆句，别为了字数删掉承诺条件。</li>
 <li>点第 4 条。先点「导出建议稿 SRT」，得到可以进剪映预览的版本。看 A 和 B 两种听法，点「采用 A」或「采用 B」会把候选填入编辑框。试着改字，观察字数，再点「确认并继续」。练习里的选择不代表真实听辨结果。</li>
 <li>点击「保存进度」，到浏览器下载列表找到「字幕校对进度.json」。下次点「打开校对稿」，选这个文件即可继续。这个文件保留原句、修改和疑点，不包含原音视频。关闭网页前务必核对下载。</li></ol>
 <h2 id="agent"><span>02</span>开始一个正式项目</h2>
-<p>使用公司已批准、能读写本地文件的 Agent。一次复制一份解压后的工具包，给这个文件夹起片名。新建「素材」子文件夹，放入获准使用的材料。不要在这里存 API 密钥。旧片和新片不要混在一起。</p>
+<p>使用公司已批准、能读写本地文件的 Agent。一次复制一份解压后的工具包，给这个文件夹起片名。「待转写」只放要识别的音视频，旧 SRT 和客户资料放进「素材」。不要在这里存 API 密钥。旧片和新片不要混在一起。</p>
 <table><tr><th>你手上有什么</th><th>放哪些文件，告诉助手什么</th></tr>
 <tr><td>只有剪好的一条片</td><td>同版 WAV、MP3、MP4 等，备注片头有无空白。只需听声音时优先用从工程零点导出的音轨。请它按中英原声转写，不要提前翻译。</td></tr>
 <tr><td>已经做过字幕</td><td>放旧 SRT，再放同版原声 SRT 或音视频。默认按原声重切，并给旧句到新句的对照。必须保留原切点时，明确说“锁旧时间”。只有 TXT 就作参考，不能当时间轴。</td></tr>
@@ -16,11 +23,11 @@
 <h3>让 Agent 读懂操作说明</h3>
 <p>以 WorkBuddy 为例，点「新建任务」，把工作目录选到刚才复制的整个项目，使用默认权限。可直接发送下面的话，不需要安装技能。若想长期使用，可在「技能 → 添加技能 → 上传技能」选择本包中的 <code>subtitle-studio.zip</code>，在新任务中选中技能。若企业限制导入，继续用文件夹方式。<a href="https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Skills-Market">官方技能说明</a></p>
 <div class="prompt"><button>复制话术</button><span>请先阅读本目录 skills/subtitle-studio/SKILL.md，按它和技术说明操作。本片资料在「素材」中，先问我要交什么语言和轨道，再一起定语气、字数、标点和专名。没有明确同意就不要上传音视频。先挑一小段有代表性的内容试排，我确认后再跑整片。最终先交可直接导入的建议稿，同时给旧新对照、听辨疑点的两套预案和本地校对页。请告诉我具体打开哪个文件。</span></div>
-<aside class="gold"><b>本机识别和云识别怎么选</b>　保密片先让 IT 在本机预置识别模型，音视频不要作为在线聊天附件。若只允许文本外发，把音轨留在在线 Agent 工作区外，先请 IT 离线转成原声 SRT，再只提供获准的文本。允许云识别时可请 IT 配置阿里云百炼北京地域，上传的是音频片段，按使用量收费。两种路线都应先检查中英切换、多人抢话和专名。</aside>
+<aside class="gold"><b>本机识别和云识别怎么选</b>　保密片使用获准的本机环境，音视频不要作为在线聊天附件。若只允许文本外发，把音轨留在在线 Agent 工作区外，先请 IT 离线转成原声 SRT，再只提供获准的文本。允许云识别时可请 IT 配置阿里云百炼北京地域，上传的是音频片段，按使用量收费。两种路线都应先检查中英切换、多人抢话和专名。</aside>
 <p>校对页只负责查看、改字和导出。若 Agent 无法运行本机识别或模型下载失败，请技术同事按包内技术说明配置一次。也可以先拿到原声 SRT，让 Agent 直接生成 JSON 校对稿。普通聊天网页不一定能访问本机目录。</p>
 <h3>第一次正式制作，请让 Agent 先自检</h3>
-<div class="prompt"><button>复制话术</button><span>请读 skills/subtitle-studio/SKILL.md 和传媒版操作.md。先用 demo 做一遍本机练习，告诉我是否生成了含 4 条字幕的校对页。再检查 Python、主模型、复核模型是否齐全。不要上传音视频或私自改成单模型。告诉我哪些文本会发给在线服务，得到许可后再开始。我要在试排后确认，之后再做全片。</span></div>
-<p>通用 review.html 让你练习发现超长句，demo 生成的校对页展示分成两行后的结果。看见 4 条练习只能说明试排、校对与打包能用。正式双听要另备本机模型。Windows 和 Mac 均可先用 CPU，Apple 芯片 Mac 可选 MLX。识别被打断时请 Agent 按同一目录继续。只有一份 SRT 时也能校译，但没有声音交叉复核。</p>
+<div class="prompt"><button>复制话术</button><span>请读 skills/subtitle-studio/SKILL.md 和传媒版操作.md。我使用了随包启动器。请通过启动文件的 run 入口检查环境，优先复用「本机转写」里的同版结果，不用另装 Python。不要上传音视频或私自改成单模型。告诉我哪些文本会发给在线服务，得到许可后再开始。我要在试排后确认，之后再做全片。</span></div>
+<p>通用 review.html 让你练习发现超长句，demo 生成的校对页展示分成两行后的结果。看见 4 条练习只能说明试排、校对与打包能用。启动器会自动准备 CPU 双模型。识别被打断时请 Agent 按同一目录继续。只有一份 SRT 时也能校译，但没有声音交叉复核。</p>
 <h3>名字和插话怎样检查</h3><ol><li>准备议程、嘉宾姓名条、品牌手册或客户确认过的中英文拼写。没有把握的词先标待核，别让 Agent 猜身份。</li><li>让 Agent 列出两遍说法不同之处。有人接话时，前后各听两秒，特别注意主讲人说到一半的短回应。新识别出的插话还要确认起止时间，必要时单独成句。</li><li>看试排页，听两段声音，检查人名、标点和读速。可直接说“第二段把接话单独切一句，英文品牌名空格保留，再给我看一次”。</li></ol>
 <h2 id="sample"><span>03</span>先看样片，再确认整片</h2>
 <p>每条片单独选择简体中文、英文、原声、中英同屏或分轨，可多选。双语指定谁在上面。再选风格。比如 “I mean, we're not quite there yet.”</p>

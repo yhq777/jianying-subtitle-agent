@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>启动完成 · 字幕校对</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#153436;font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}main{max-width:940px;margin:auto;padding:32px 24px}header,nav{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{font-weight:650;margin-bottom:28px}small{font-size:14px;color:#476569}h1,h2,p{margin:0}section{padding:26px 30px;background:white;border:1px solid #d6e4df;border-radius:18px;margin:16px 0}h1{font-size:clamp(26px,4.3vw,38px);line-height:1.3;letter-spacing:-1px;margin:12px 0}h2{font-size:21px;margin-bottom:8px}.hero{background:#113d40;color:white;border:none}.hero p{color:#e1f5ee}.label{display:inline-block;color:#89e9c2;font-size:14px;letter-spacing:1px}.label:before{content:"";display:inline-block;width:9px;height:9px;background:#79e5b6;border-radius:50%;margin-right:9px}nav{justify-content:flex-start;margin-top:20px}a{color:#0e6656;text-underline-offset:4px}.hero a{color:white}button,.action{display:inline-block;border:0;border-radius:9px;padding:11px 18px;color:white;background:#126653;text-decoration:none;font:inherit;font-weight:650;cursor:pointer}.hero a.action{background:#bbf4d9;color:#123c36}textarea{display:block;width:100%;font:inherit;color:#214b50;background:#f4f7f6;padding:13px 16px;border-radius:9px;border:1px solid #bdd3c9;margin:15px 0;resize:vertical;min-height:145px}#status{font-size:14px;margin-left:10px}footer{font-size:14px;color:#516b6e}strong{color:#166251}p+p{margin-top:8px}@media(max-width:540px){main{padding:16px}section{padding:20px}textarea{min-height:260px}}
+</style><main>
+<header><span>字幕校对　/　传媒版</span><small>本机运行　·　{{key}}　·　v0.3.0</small></header>
+<section class="hero"><span class="label">运行环境已就绪</span><h1>两套语音模型都准备好了</h1>
+<p>{{notice}}</p><nav>{{result}}<a href="待转写/">打开待转写文件夹</a><a href="review.html">用虚构稿练习校对</a></nav></section>
+<section><h2>交给 Agent 做第一版</h2>
+<p>如果允许 Agent 访问本片素材，在获准的 Agent 中选择<strong>解压后的整个目录</strong>作为工作区，复制这段话发给它。仅允许发送文字时，请另建工作区，只放获准文本和工具。已有同版字幕时，可以将 SRT 放进「素材」并说明要修订。</p>
+<textarea id="prompt" readonly aria-label="发给 Agent 的话">请先读 skills/subtitle-studio/SKILL.md 和传媒版操作.md。已通过「{{entry}}」完成本机配置，使用它的 run 子命令，{{handoff}}不要另装 Python 或模型。先问我新建还是修订、本片语言与轨道、风格和专名。音视频留在本机，文字外发前先确认权限。交叉核对专名、插话和正反义，挑两小段试排，等我确认后再做全片。</textarea>
+<button id="copy">复制给 Agent</button><span role="status" id="status"></span></section>
+<section><h2>下次做新片</h2><p>把上一个文件移出「待转写」，换入新的音视频，再双击「{{entry}}」。同一台电脑可以复用模型，已完成的录音按文件内容识别。想仅校对已有 SRT 时可直接打开校对页。</p>
+<nav><a href="先读我.html">制作和剪映导入说明</a><a href="review.html">打开校对页</a></nav></section>
+<footer>当前页面在本机打开，不会自动把项目发给 Agent。交给在线服务前，请确认文字和附件的使用范围。</footer></main>
+<script>
+const text=document.getElementById('prompt'),statusLine=document.getElementById('status');
+document.getElementById('copy').onclick=async()=>{text.focus();text.select();try{await navigator.clipboard.writeText(text.value);statusLine.textContent='已复制，可以粘贴到 Agent。'}catch{statusLine.textContent='文字已选中，请按 Ctrl+C 或 ⌘C。'}};
+</script></html>
