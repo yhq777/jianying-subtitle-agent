@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同声对照 · 字幕校对</title>
+<style>
+*{box-sizing:border-box}body{max-width:1100px;margin:auto;padding:24px 4%;font:16px/1.65 system-ui,sans-serif;color:#152f33;background:#f3f6f4}
+h1{font-size:26px;margin:0}p{margin:6px 0 12px;color:#536b6e}audio{width:100%;height:38px}
+header{position:sticky;top:0;background:#f3f6f4;z-index:1;padding:10px 0}section,main{display:grid;grid-template-columns:1fr 1fr;gap:12px}article{min-width:0;background:white;border-radius:12px;padding:12px}b{overflow-wrap:anywhere}output{display:block;white-space:pre-line;background:#142e34;color:white;text-align:center;padding:12px;min-height:95px;border-radius:10px;font-size:19px}
+button,input,select{border:1px solid #a5bcb9;background:#fff;color:inherit;padding:8px 12px;border-radius:8px;font:inherit}button{cursor:pointer}button:hover,button.on{background:#d0f1e5;border-color:#158368}main button{display:block;width:100%;text-align:left;margin:4px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+small{color:#43716d;display:block}#tools{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}input{min-width:100px;flex:1}
+@media(max-width:620px){body{padding:6px;font-size:14px}article{padding:5px}button{padding:5px}output{font-size:15px}header{position:static}}
+</style>
+<h1>同一段原声，两版字幕</h1><p id="info">请让 Agent 用 compare 生成对照页。页面包含试听音频，仅限获准人员使用。</p>
+<details><summary>查看两版的长度和读速</summary><section id="stats"></section><p>读速按每秒字符数计，含空格、标点，不含换行。数据只能描述版式，请回听判断译意、漏句和专名。</p></details>
+<header><audio id="sound" controls></audio><section><output></output><output></output></section>
+<div id="tools"><input id="q" placeholder="查人名、关键词或时间"><select id="rate" aria-label="播放速度"><option value="1">原速</option><option value=".8">0.8 倍</option><option value=".65">0.65 倍</option></select><button id="again">再听一次</button></div></header>
+<main><article></article><article></article></main>
+<script>
+const d=/*DATA*/null;
+if(d){
+const $=id=>document.getElementById(id),v=$('sound'),out=document.querySelectorAll('output'),panes=document.querySelectorAll('main article');
+const time=t=>new Date(t).toISOString().slice(11,23);
+let last=null,stop=0;
+v.src=URL.createObjectURL(new Blob([Uint8Array.from(atob(d.sound),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
+$('info').textContent='左边是旧稿，右边是已锁定的新稿。按原声时间对齐，点击任一句回听前后各两秒。页面含音频，请限制分发。';
+function add(parent,tag,t){const el=document.createElement(tag);el.textContent=t;parent.append(el);return el}
+function listen(r){last=r;v.currentTime=Math.max(0,r.start/1000-2);stop=r.end/1000+2;v.playbackRate=+$('rate').value;v.play().catch(()=>$('info').textContent='请用浏览器打开完整对照页并允许播放。')}
+$('again').onclick=()=>listen(last||d.rows[1][0]);$('rate').onchange=()=>v.playbackRate=+$('rate').value;
+const links=d.rows.map((rows,i)=>{
+ const stats=add($('stats'),'article','');add(stats,'b',d.names[i]);add(panes[i],'b',d.names[i]);
+ for(const [k,n] of Object.entries(d.stats[i]))add(stats,'div',k+'　'+n);
+ return rows.map(r=>{const b=add(panes[i],'button','');add(b,'small',time(r.start)+'  #'+r.id);b.append(document.createTextNode(r.text));b.onclick=()=>listen(r);return b})
+});
+$('q').oninput=()=>links.flat().forEach(b=>b.hidden=!b.textContent.toLowerCase().includes($('q').value.trim().toLowerCase()));
+const previous=[-1,-1];function sync(){
+ const t=v.currentTime*1000;d.rows.forEach((rows,i)=>{
+ const n=rows.findIndex(r=>r.start<=t&&t<r.end);if(previous[i]>=0)links[i][previous[i]].classList.remove('on');
+ if(n>=0)links[i][n].classList.add('on');out[i].textContent=(i?'新稿　':'旧稿　')+(n<0?'（空档）':rows[n].text);previous[i]=n});
+ if(stop&&v.currentTime>=stop){stop=0;v.pause()}
+}
+v.ontimeupdate=sync;v.onseeked=sync;sync();
+}
+</script><style>[hidden]{display:none!important}</style></html>

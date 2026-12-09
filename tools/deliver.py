@@ -4,6 +4,8 @@ import argparse
 import re
 from pathlib import Path
 
+from evidence import check_terms
+from pages import review
 from subtitles import load, put, save, stamp, validate, write_srt
 from workflow import languages
 
@@ -71,19 +73,24 @@ def warnings(r, doc):
             for x in text.splitlines()
         ):
             s.append(lang + " 超长")
-        if lang == "zh" and len(text) * 1000 > 9 * (r["end"] - r["start"]):
+        if len(text.splitlines()) > doc["profile"].get("maxLines", 999):
+            s.append(lang + " 超行")
+        if lang == "zh" and len(text.replace("\n", "")) * 1000 > 9 * (
+            r["end"] - r["start"]
+        ):
             s.append("阅读过快")
     if not 700 <= r["end"] - r["start"] <= 7000:
         s.append("时长异常")
     return s
 
 
-def deliver(doc, dest, final):
+def deliver(doc, dest, final, media=None):
     if dest.exists():
         raise ValueError("交付目录已存在，请另选新目录")
     rows = doc["rows"]
     if not rows or not doc["tracks"] or set(doc["tracks"]) == {"source"}:
         raise ValueError("原声单轨请使用项目内 source.srt")
+    check_terms(rows, doc["profile"], languages(doc))
     issues, changes = [], []
     table = []
     blocked = bool(doc.get("gaps")) or doc.get("phase") != "全片"
@@ -95,7 +102,11 @@ def deliver(doc, dest, final):
             issues.append(
                 loc + " " + ("已确认 " if done else "待核 ") + " · ".join(risk)
             )
-            if not done or "上屏稿含未决标记" in risk:
+            if (
+                not done
+                or "上屏稿含未决标记" in risk
+                or any(x.endswith((" 超行", " 超长")) for x in risk)
+            ):
                 blocked = True
         if r.get("plans"):
             for label, plan in zip("AB", r["plans"]):
@@ -121,7 +132,14 @@ def deliver(doc, dest, final):
             for r in linked
         ]
         if not linked:
-            issues.append(header + " 未匹配新句，请核实是否应删或补回。")
+            issues.append(
+                header
+                + (
+                    " 已核实，见漏段处置。"
+                    if doc.get("oldGapsChecked")
+                    else " 未匹配新句，请核实是否应删或补回。"
+                )
+            )
             if not doc.get("oldGapsChecked"):
                 blocked = True
         table.append("\n".join([header] + (newlines or ["  未匹配，请人工核对"])))
@@ -146,20 +164,29 @@ def deliver(doc, dest, final):
     dest.mkdir(parents=True)
     for k, lines in results.items():
         write_srt(dest / (("定稿_" if final else "建议稿_") + k + ".srt"), lines)
+    if "source" in doc["tracks"] and doc.get("sourceAxis"):
+        write_srt(dest / "source.srt", doc["sourceAxis"])
     if table:
         put(dest / "旧句到新句.txt", "\n\n".join(table))
     put(dest / "修改对照.txt", "\n\n".join(changes))
     put(dest / "回听清单.txt", "\n".join(issues) or "未发现自动标记的疑点，仍需抽检。")
     put(
         dest / "如何操作.txt",
-        "先在剪映复制工程，将建议稿 SRT 作为新轨导入并对齐同版音轨，隐藏旧字幕。打开校对页载入 review.json 和本机同版媒体，按回听清单的时间搜索。先听前后文，辨明 A 或 B 后按说明替换，核对相邻句，再点确认。听不准时保留建议稿并问制片，不把猜测写成定论。保存进度，导出修订 SRT 后替换建议轨，检查首中尾、读速和最宽一行。旧句到新句按时间交集匹配，多对多时以原声为准。",
+        (
+            "校对页已包含试听音频，只在获准的团队内使用。"
+            if media
+            else "校对页已载入项目，请选择同版音视频。"
+        )
+        + "双击校对页，筛选需复核、插话和漏句、专名或正反义与数字。先回听前后两秒，再慢放。两遍识别有分歧时查看原声、独立复核和换窗结果。A/B 只改当前条，需增补插话请让 Agent 按实际时间拆句。听不清先保留疑点。核实后点确认并继续。离开前保存进度，下次打开下载的 JSON。导出 UTF-8 SRT 后复制剪映工程，在文本或字幕区导入本地字幕，对齐同版音轨零点，隐藏旧轨，检查首中尾同步、换行、姓名条和图表遮挡。只发字幕时单独发送选定的 SRT。",
     )
-    save(dest / "review.json", doc)
-    import shutil
+    if media:
+        import uuid
 
-    page = Path(__file__).resolve().parents[1] / "review.html"
-    if page.is_file():
-        shutil.copyfile(page, dest / "校对页.html")
+        doc.setdefault("audioKey", uuid.uuid4().hex)
+    if doc.get("decisions"):
+        save(dest / "漏段处置.json", doc["decisions"])
+    save(dest / "review.json", doc)
+    review(doc, dest / "校对页.html", media)
 
 
 if __name__ == "__main__":

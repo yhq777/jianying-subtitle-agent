@@ -78,6 +78,7 @@ class SubtitleTests(unittest.TestCase):
 
     def test_bilingual(self):
         self.j["tracks"] = ["zh", "en", "bi"]
+        self.j["profile"]["maxZh"] = 26
         for r in self.j["rows"]:
             r["en"] = "A test line."
             r["done"] = True

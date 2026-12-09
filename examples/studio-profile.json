@@ -1,0 +1,23 @@
+{
+  "style": "访谈",
+  "maxZh": 14,
+  "maxEn": 46,
+  "punctuation": "保留正常标点和英文词间空格。",
+  "order": "zh-en",
+  "glossary": {},
+  "notes": "准确保留测试条件、上限和比较关系。数字、否定和上市时间逐项复核。",
+  "maxLines": 2,
+  "terms": [
+    {
+      "name": "Echo Air",
+      "zh": "Echo Air",
+      "en": "Echo Air",
+      "aliases": [
+        "EchoAir",
+        "Eco Air"
+      ],
+      "source": "虚构产品手册第 2 页",
+      "status": "确认"
+    }
+  ]
+}
