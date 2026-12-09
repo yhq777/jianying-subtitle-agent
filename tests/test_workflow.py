@@ -12,7 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from deliver import deliver, split
-from speech import parse_cloud, parts, transcribe
+from speech import parse_cloud, parts, speech_regions, transcribe
 from subtitles import load, read, save, write_srt
 from workflow import approved, audit, new, revise, translate
 
@@ -24,6 +24,19 @@ class SubtitleTests(unittest.TestCase):
         self.tmp = Path(folder.name)
         self.j = load(ROOT / "examples/demo.json")
         self.src = read(ROOT / "examples/source.srt")
+
+    def test_language_windows_preserve_long_pause(self):
+        chunks = [
+            {"start": 0, "end": 10000},
+            {"start": 34500, "end": 38100},
+            {"start": 38700, "end": 52000},
+        ]
+        self.assertEqual(
+            list(speech_regions(chunks, 1000)), [(0, 10000), (34500, 52000)]
+        )
+        self.assertEqual(list(speech_regions([], 1000)), [])
+        chunks.append({"start": 52500, "end": 66000})
+        self.assertEqual(list(speech_regions(chunks, 1000))[-1], (52500, 66000))
 
     def test_mixed_srt(self):
         p = self.tmp / "中英.srt"

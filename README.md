@@ -49,7 +49,7 @@ python tools/deliver.py examples/demo.json --out delivery-demo
 
 已取得 UTF-8 原声 SRT 的项目直接去下一节。TXT 不带时间码，作为参考稿。带片头、变速或删剪的项目要使用同一版剪辑导出的素材。示例取默认音轨，多音轨项目先导出正确的混音。
 
-**本机转写**用 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) 多语模型，默认 CPU INT8、原语种、多语识别、语音活动检测及词时间。首次按名称使用时需下载权重。国内网络不能访问模型源时，在获准的联网机器准备 [多语 small 模型目录](https://huggingface.co/Systran/faster-whisper-small/tree/main)，复制完整文件，勿只复制缓存的符号链接。至少核对 model.bin、config.json、tokenizer.json 和 vocabulary.txt。不要用 .en 英语单语版。
+**本机转写**用 [faster-whisper](https://github.com/SYSTRAN/faster-whisper) 多语模型，默认 CPU INT8、原语种、多语识别、语音活动检测及词时间。长停顿前后分开识别，恢复原音轨的绝对时间，并标记检测到的语言切换。短句内混说、弱声和人名仍可能误识别。首次按名称使用时需下载权重。国内网络不能访问模型源时，在获准的联网机器准备 [多语 small 模型目录](https://huggingface.co/Systran/faster-whisper-small/tree/main)，复制完整文件，勿只复制缓存的符号链接。至少核对 model.bin、config.json、tokenizer.json 和 vocabulary.txt。不要用 .en 英语单语版。
 
 ```sh
 python tools/speech.py "clip.wav" --model small --out transcript

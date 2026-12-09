@@ -14,26 +14,66 @@ from pathlib import Path
 from subtitles import save, stamp, validate, write_srt
 
 
+def speech_regions(chunks, sample_rate=16000):
+    """Keep real time across pauses; never concatenate distant speakers."""
+    pending = None
+    for c in chunks:
+        a, b = c["start"], c["end"]
+        if pending is None:
+            pending = (a, b)
+        elif a - pending[1] < sample_rate * 1.1 and b - pending[0] <= sample_rate * 27:
+            pending = (pending[0], b)
+        else:
+            yield pending
+            pending = (a, b)
+    if pending:
+        yield pending
+
+
 def local(path, model):
     from faster_whisper import WhisperModel
+    from faster_whisper.audio import decode_audio
+    from faster_whisper.vad import VadOptions, get_speech_timestamps
 
     engine = WhisperModel(model, device="cpu", compute_type="int8")
-    segments, _ = engine.transcribe(
-        str(path),
-        multilingual=True,
-        task="transcribe",
-        vad_filter=True,
-        word_timestamps=True,
-        condition_on_previous_text=False,
+    audio = decode_audio(str(path), sampling_rate=16000)
+    windows = get_speech_timestamps(
+        audio,
+        VadOptions(
+            min_silence_duration_ms=650, speech_pad_ms=250, max_speech_duration_s=25
+        ),
     )
-    for s in segments:
-        words = [
-            [round(1000 * w.start), round(1000 * w.end), w.word] for w in s.words or []
-        ]
-        flags = []
-        if s.avg_logprob < -0.8 or any(w.probability < 0.35 for w in s.words or []):
-            flags.append("识别把握低，需回听")
-        yield round(s.start * 1000), round(s.end * 1000), s.text.strip(), words, flags
+    prev_language = None
+    for a, b in speech_regions(windows):
+        segments, info = engine.transcribe(
+            audio[a:b],
+            task="transcribe",
+            vad_filter=False,
+            word_timestamps=True,
+            condition_on_previous_text=False,
+        )
+        offset = round(a / 16)
+
+        def timed(t, b=b, offset=offset):
+            return min(round(b / 16), offset + round(t * 1000))
+
+        found = False
+        for s in segments:
+            if not s.text.strip():
+                continue
+            words = [[timed(w.start), timed(w.end), w.word] for w in s.words or []]
+            flags = []
+            if not found and prev_language and prev_language != info.language:
+                flags.append("识别语种切换，核对接缝与专名")
+            found = True
+            if s.avg_logprob < -0.8 or any(w.probability < 0.35 for w in s.words or []):
+                flags.append("识别把握低，需回听")
+            yield timed(s.start), timed(s.end), s.text.strip(), words, flags
+        if not found:
+            raise ValueError(
+                f"{stamp(offset)} 附近检测到语音但未返回文字，请单独复听或改用另一模型。"
+            )
+        prev_language = info.language
 
 
 def parts(pcm):
